@@ -1,0 +1,1564 @@
+    <link rel="stylesheet" href="sheet.css">
+
+    <div class="smt-sheet">
+
+        <input type="radio" name="attr_sheet_tab" value="combat" id="tab-combat" checked class="tab-switch">
+        <input type="radio" name="attr_sheet_tab" value="skills" id="tab-skills" class="tab-switch">
+        <input type="radio" name="attr_sheet_tab" value="bio" id="tab-bio" class="tab-switch">
+        <input type="radio" name="attr_sheet_tab" value="demon" id="tab-demon" class="tab-switch">
+        <input type="radio" name="attr_sheet_tab" value="fiend" id="tab-fiend" class="tab-switch">
+        <input type="radio" name="attr_sheet_tab" value="human" id="tab-human" class="tab-switch">
+        <input type="radio" name="attr_sheet_tab" value="npc" id="tab-npc" class="tab-switch">
+
+        <div class="sheet-tabs">
+            <label for="tab-combat" class="tab-btn">ATTRIBUTES</label>
+            <label for="tab-skills" class="tab-btn">SKILLS</label>
+            <label for="tab-bio" class="tab-btn">BIO AND INVENTORY</label>
+            <label for="tab-demon" class="tab-btn">DEMON</label>
+            <label for="tab-fiend" class="tab-btn">FIEND CLASS</label>
+            <label for="tab-human" class="tab-btn">HUMAN CLASS</label>
+            <label for="tab-npc" class="tab-btn">NPC</label>
+        </div>
+
+        <!-- ================= PAGE 1: COMBAT & STATS ================= -->
+        <div class="sheet-page sheet-combat-page">
+            
+            <div class="sheet-header-grid">
+                <h1 class="logo-main">SHIN MEGAMI TENSEI</h1>
+                <span class="subtitle2">The Roleplaying Game</span>
+                <span class="subtitle">Tokyo Conception</span>
+            </div>
+
+            <div class="meta-row-b">
+                <div class="field-group">
+                    <label>NAME</label>
+                    <input type="text" name="attr_character_name" />
+                </div>
+                <div class="field-group">
+                    <label>CLASS</label>
+                    <select name="attr_character_class">
+                        <option value="demon">DEMON</option>
+                        <option value="fiend">FIEND</option>
+                        <option value="human">HUMAN</option>
+                    </select>
+                </div>
+            </div>
+
+            <table class="smt-table stats-matrix" style="margin-top: 5px;">
+                <thead>
+                    <tr>
+                        <th>LEVEL</th>
+                        <th>EXPERIENCE</th>
+                        <th>NEXT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="number" name="attr_level" value="1" /></td>
+                        <td><input type="number" name="attr_experience" value="" /></td>
+                        <td><input type="text" name="attr_experience_next" value="" readonly /></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <button class= "center-button" type="roll" name="roll_initiative" value="&{template:smt_skill} {{name=INITIATIVE}} {{type=ATTRIBUTE}} {{element=SUPPORT}} {{cost=None}} {{pot=0}} {{effect=Roll Initiative}} {{hit_roll=[[ 1d10 + @{agility} &{tracker} ]]}} {{target_tn=NONE}} {{roll=Initiative Roll}}">
+                INITIATIVE
+            </button>
+
+            <div class="stat-header">
+                <label> ATTRIBUTES </label>
+            </div>
+
+            <div class="smt-mini-table-container" style="display: flex; gap: 8px; margin-top: 5px;">
+                <table class="smt-table stats-matrix" style="flex: 1.5;">
+                    <thead>
+                        <tr>
+                            <th>HP</th>
+                            <th>MAX</th>
+                            <th>MULT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="number" name="attr_hp" value="" /></td>
+                            <td><input type="text" name="attr_hp_max" value="" readonly /></td>
+                            <td><input type="number" name="attr_hp_mult" value="" /></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class="smt-table stats-matrix" style="flex: 1.5;">
+                    <thead>
+                        <tr>
+                            <th>MP</th>
+                            <th>MAX</th>
+                            <th>MULT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="number" name="attr_mp" value="" /></td>
+                            <td><input type="text" name="attr_mp_max" value="" readonly /></td>
+                            <td><input type="number" name="attr_mp_mult" value="" /></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class="smt-table stats-matrix" style="flex: 1.2;">
+                    <thead>
+                        <tr>
+                            <th>FATE PTS</th>
+                            <th>MAX</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="number" name="attr_fate_points" value="" /></td>
+                            <td><input type="text" name="attr_fate_points_max" value="" readonly /></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>        
+            <table class="smt-table stats-matrix">
+                <thead>
+                    <tr>
+                        <th>STAT</th>
+                        <th>BASE</th>
+                        <th>MOD</th>
+                        <th>TOTAL</th>
+                        <th>TARGET NUM (TN)</th>
+                        <th>COMBAT STAT</th>
+                        <th>ROLL TN</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="row-header">STRENGTH (ST)</td>
+                        <td><input type="number" name="attr_strength_base" value="" /></td>
+                        <td><input type="number" name="attr_strength_mod" value="" /></td>
+                        <td><input type="text" name="attr_strength" value="" readonly /></td>
+                        <td>
+                            <button type="roll" name="roll_st_tn" value="&{template:smt_skill} {{name=STRENGTH TN CHECK}} {{type=ATTRIBUTE}} {{element=PHYS}} {{cost=None}} {{pot=0}} {{effect=Roll under or equal to Strength TN}} {{hit_roll=[[1d100]]}} {{target_tn=@{strength_tn}}} {{roll=Check vs TN}}">
+                                <span name="attr_strength_tn"></span>
+                            </button>
+                        </td>
+                        <td class="row-header">PHYSICAL HIT</td>
+                        <td>
+                            <button type="roll" name="roll_st_hit" value="&{template:smt_skill} {{name=PHYSICAL HIT CHECK}} {{type=COMBAT}} {{element=PHYS}} {{cost=None}} {{pot=0}} {{effect=Roll under or equal to TN to hit}} {{hit_roll=[[1d100]]}} {{target_tn=@{strength_hit}}} {{roll=Check vs TN}}">
+                                <span name="attr_strength_hit"></span>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="row-header">MAGIC (MA)</td>
+                        <td><input type="number" name="attr_magic_base" value="" /></td>
+                        <td><input type="number" name="attr_magic_mod" value="" /></td>
+                        <td><input type="text" name="attr_magic" value="" readonly /></td>
+                        <td>
+                            <button type="roll" name="roll_ma_tn" value="&{template:smt_skill} {{name=MAGIC TN CHECK}} {{type=ATTRIBUTE}} {{element=MAGIC}} {{cost=None}} {{pot=0}} {{effect=Roll under or equal to Magic TN}} {{hit_roll=[[1d100]]}} {{target_tn=@{magic_tn}}} {{roll=Check vs TN}}">
+                                <span name="attr_magic_tn"></span>
+                            </button>
+                        </td>
+                        <td class="row-header">MAGICAL HIT</td>
+                        <td>
+                            <button type="roll" name="roll_ma_hit" value="&{template:smt_skill} {{name=MAGICAL HIT CHECK}} {{type=COMBAT}} {{element=MAGIC}} {{cost=None}} {{pot=0}} {{effect=Roll under or equal to TN to hit}} {{hit_roll=[[1d100]]}} {{target_tn=@{magic_hit}}} {{roll=Check vs TN}}">
+                                <span name="attr_magic_hit"></span>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="row-header">VITALITY (VI)</td>
+                        <td><input type="number" name="attr_vitality_base" value="" /></td>
+                        <td><input type="number" name="attr_vitality_mod" value="" /></td>
+                        <td><input type="text" name="attr_vitality" value="" readonly /></td>
+                        <td>
+                            <button type="roll" name="roll_vi_tn" value="&{template:smt_skill} {{name=VITALITY TN CHECK}} {{type=ATTRIBUTE}} {{element=SUPPORT}} {{cost=None}} {{pot=0}} {{effect=Roll under or equal to Vitality TN}} {{hit_roll=[[1d100]]}} {{target_tn=@{vitality_tn}}} {{roll=Check vs TN}}">
+                                <span name="attr_vitality_tn"></span>
+                            </button>
+                        </td>
+                        <td class="row-header">SAVE TN</td>
+                        <td>
+                            <button type="roll" name="roll_vi_def" value="&{template:smt_skill} {{name=SAVE CHECK}} {{type=DEFENSE}} {{element=SUPPORT}} {{cost=None}} {{pot=0}} {{effect=Roll under or equal to TN to save}} {{hit_roll=[[1d100]]}} {{target_tn=@{vitality_defense}}} {{roll=Check vs TN}}">
+                                <span name="attr_vitality_defense"></span>
+                            </button>
+                        </td> 
+                    </tr>
+                    <tr>
+                        <td class="row-header">AGILITY (AG)</td>
+                        <td><input type="number" name="attr_agility_base" value="" /></td>
+                        <td><input type="number" name="attr_agility_mod" value="" /></td>
+                        <td><input type="text" name="attr_agility" value="" readonly /></td>
+                        <td>
+                            <button type="roll" name="roll_ag_tn" value="&{template:smt_skill} {{name=AGILITY TN CHECK}} {{type=ATTRIBUTE}} {{element=SUPPORT}} {{cost=None}} {{pot=0}} {{effect=Roll under or equal to Agility TN}} {{hit_roll=[[1d100]]}} {{target_tn=@{agility_tn}}} {{roll=Check vs TN}}">
+                                <span name="attr_agility_tn"></span>
+                            </button>
+                        </td>
+                        <td class="row-header">DODGE TN</td>
+                        <td>
+                            <button type="roll" name="roll_ag_dodge" value="&{template:smt_skill} {{name=DODGE CHECK}} {{type=DEFENSE}} {{element=SUPPORT}} {{cost=None}} {{pot=0}} {{effect=Roll under or equal to TN to dodge}} {{hit_roll=[[1d100]]}} {{target_tn=@{agility_dodge}}} {{roll=Check vs TN}}">
+                                <span name="attr_agility_dodge"></span>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="row-header">LUCK (LU)</td>
+                        <td><input type="number" name="attr_luck_base" value="" /></td>
+                        <td><input type="number" name="attr_luck_mod" value="" /></td>
+                        <td><input type="text" name="attr_luck" value="" readonly /></td>
+                        <td>
+                            <button type="roll" name="roll_lu_tn" value="&{template:smt_skill} {{name=LUCK TN CHECK}} {{type=ATTRIBUTE}} {{element=SPEECH}} {{cost=None}} {{pot=0}} {{effect=Roll under or equal to Luck TN}} {{hit_roll=[[1d100]]}} {{target_tn=@{luck_tn}}} {{roll=Check vs TN}}">
+                                <span name="attr_luck_tn"></span>
+                            </button>
+                        </td>
+                        <td class="row-header">NEGOTIATION TN</td>
+                        <td>
+                            <button type="roll" name="roll_lu_nego" value="&{template:smt_skill} {{name=NEGOTIATION CHECK}} {{type=TALK}} {{element=SPEECH}} {{cost=None}} {{pot=0}} {{effect=Roll under or equal to TN to successfully negotiate}} {{hit_roll=[[1d100]]}} {{target_tn=@{luck_negotiation}}} {{roll=Check vs TN}}">
+                                <span name="attr_luck_negotiation"></span>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+                    <table class="smt-table stats-matrix">
+                        <thead>
+                            <th>PHYSICAL/MAGICAL COMBAT</th>
+                            <th>POWER/RESIST</th>
+                        </thead>
+                        <tr>
+                            <td class="row-header">PHYSICAL POWER</td>
+                            <td><input type="text" name="attr_physical_power" value="" readonly/> </td>
+                        </tr>
+                        <tr>
+                            <td class="row-header">GUN POWER (HUMAN ONLY)</td>
+                            <td><input type="text" name="attr_gun_power" value="" readonly/></td>
+                        </tr>
+                        <tr>
+                            <td class="row-header">MAGICAL POWER</td>
+                            <td><input type="text" name="attr_magical_power" value="" readonly/> </td>
+                        </tr>
+                        <tr>
+                            <td class="row-header">PHYSICAL RESISTANCE</td>
+                            <td><input type="text" name="attr_physical_resistance" value="" readonly/> </td>
+                        </tr>
+                        <tr>
+                            <td class="row-header">MAGICAL RESISTANCE</td>
+                            <td><input type="text" name="attr_magical_resistance" value="" readonly/> </td>
+                        </tr> 
+                        <tr>
+                            <td class="row-header">PHYSICAL CRITICAL</td>
+                            <td><input type="text" name="attr_physical_critical" value="" readonly/> </td>
+                        </tr>
+                        <tr>
+                            <td class="row-header">POWERFUL STRIKES</td>
+                            <td><select name = "attr_powerful_strikes">
+                                <option value="0"> Unlearned </option>
+                                <option value="1d10"> Learned </option>
+                            </select> 
+                            </td>
+                        </tr> 
+                        <tr>
+                            <td class="row-header">POWERFUL SPELLS</td>
+                            <td><select name = "attr_powerful_spells">
+                                <option value="0"> Unlearned </option>
+                                <option value="1d10"> Learned </option>
+                            </select>
+                        </tr>
+                    </table>
+                <div class="stat-header">
+                    <label> AFFINITIES </label>
+                </div>
+                <div class="affinities">
+                    <div class="field-group">
+                        <label>PHYSICAL</label>
+                        <input type="text" name="attr_physical" />
+                    </div>
+                    <div class="field-group">
+                        <label>FIRE</label>
+                        <input type="text" name="attr_fire" />
+                    </div>
+                    <div class="field-group">
+                        <label>ICE</label>
+                        <input type="text" name="attr_ice" />
+                    </div>
+                    <div class="field-group">
+                        <label>ELECTRIC</label>
+                        <input type="text" name="attr_elec" />
+                    </div>
+                    <div class="field-group">
+                        <label>FORCE</label>
+                        <input type="text" name="attr_force" />
+                    </div>              
+                    <div class="field-group">
+                        <label>LIGHT</label>
+                        <input type="text" name="attr_light" />
+                    </div>
+                    <div class="field-group">
+                        <label>DARK</label>
+                        <input type="text" name="attr_dark" />
+                    </div>
+                    <div class="field-group">
+                        <label>RUIN</label>
+                        <input type="text" name="attr_ruin" />
+                    </div>
+                    <div class="field-group">
+                        <label>NERVE</label>
+                        <input type="text" name="attr_nerve" />
+                    </div>
+                    <div class="field-group">
+                        <label>MIND</label>
+                        <input type="text" name="attr_mind" />
+                    </div> 
+                </div>
+        </div>
+
+        <!-- ================= REAL PAGE 2: SKILLS ============================= -->
+
+        <div class="sheet-page sheet-skills-page">
+            
+            <div class="stat-header">
+                <label> AUTOMATIC SKILLS </label>
+            </div>
+
+            <div class="table-scroll-container">
+                <table class="smt-table stats-matrix repeating-skills-table">
+                    <colgroup>
+                        <col style="width: 13.5%;"/>
+                        <col style="width: 7%;"/>
+                        <col style="width: 10%;"/>
+                        <col style="width: 10%;"/>
+                        <col style="width: 40%;"/>
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>SKILL NAME</th>
+                            <th>REQ</th>
+                            <th>TYPE</th>
+                            <th>TARGET</th>
+                            <th>EFFECT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                            <button type="roll" name="roll_basic" value="&{template:smt_skill} {{name=BASIC STRIKE}} {{type=PHYS ATTACK}} {{element=PHYS}} {{cost=None}} {{pot=0}} {{effect=Attack 1 Enemy}} {{hit_roll=[[1d100]]}} {{target_tn=@{strength_hit}}} {{roll=[[ 1d10 + @{physical_power} + @{powerful_strikes}]]}}">
+                                BASIC STRIKE
+                            </button>
+                            </td>
+                            <td><input type="text" name="attr_basic_trait" value="NONE" readonly /></td>
+                            <td><input type="text" name="attr_basic_type" value="PHYS ATTACK" readonly /></td>
+                            <td><input type="text" name="attr_basic_target" value="1 ENEMY" readonly/></td>
+                            <td><input type="text" name="attr_basic_effect" value="Attack 1 Enemy" readonly /></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="roll" name="roll_shoot" value="&{template:smt_skill} {{name=SHOOT}} {{type=@{shoot_type}}} {{element=GUN}} {{cost=1 Ammo}} {{pot=0}} {{effect=@{shoot_effect}}} {{hit_roll=[[1d100]]}} {{target_tn=@{agility_hit}}} {{roll=[[ 1d10 + @{gun_power} + @{powerful_strikes}]]}}">
+                                    SHOOT
+                                </button>
+                            </td>
+                            <td><input type="text" name="attr_shoot_trait" value="GUN" readonly /></td>
+                            <td><input type="text" name="attr_shoot_type" value="PHYS ATTACK" readonly /></td>
+                            <td><input type="text" name="attr_shoot_target" value="1 ENEMY" readonly/></td>
+                            <td><input type="text" name="attr_shoot_effect" value="Attack 1 Enemy with equipped Gun" readonly /></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="roll" name="roll_talk" value="&{template:smt_skill} {{name=TALK}} {{type=@{talk_type}}} {{element=SPEECH}} {{cost=None}} {{pot=0}} {{effect=@{talk_effect}}} {{hit_roll=[[1d100]]}} {{target_tn=@{luck_negotiation}}} {{roll=[[ 1d10 + @{luck} ]]}}">
+                                    TALK
+                                </button>
+                            </td>
+                            <td><input type="text" name="attr_talk_trait" value="SPEECH" readonly /></td>
+                            <td><input type="text" name="attr_talk_type" value="TALK" readonly /></td>
+                            <td><input type="text" name="attr_talk_target" value="1 TARGET" readonly/></td>
+                            <td><input type="text" name="attr_talk_effect" value="Attempt negotiation; skills increase chance" readonly /></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="roll" name="roll_aid" value="&{template:smt_skill} {{name=AID}} {{type=@{aid_type}}} {{element=SUPPORT}} {{cost=None}} {{pot=0}} {{effect=@{aid_effect}}} {{hit_roll=AUTO}} {{target_tn=N/A}} {{roll=Support Action}}">
+                                    AID
+                                </button>
+                            </td>
+                            <td><input type="text" name="attr_aid_trait" value="NONE" readonly /></td>
+                            <td><input type="text" name="attr_aid_type" value="MAG ATTACK" readonly /></td>
+                            <td><input type="text" name="attr_aid_target" value="1 ALLY" readonly/></td>
+                            <td><input type="text" name="attr_aid_effect" value="Support ally; 20% to next skill; name skill." readonly /></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="roll" name="roll_con" value="&{template:smt_skill} {{name=CONCENTRATE}} {{type=@{con_type}}} {{element=SUPPORT}} {{cost=None}} {{pot=0}} {{effect=@{con_effect}}} {{hit_roll=AUTO}} {{target_tn=N/A}} {{roll=Buff Action}}">
+                                    CONCENTRATE
+                                </button>
+                            </td>
+                            <td><input type="text" name="attr_con_trait" value="NONE" readonly /></td>
+                            <td><input type="text" name="attr_con_type" value="SUPPORT" readonly /></td>
+                            <td><input type="text" name="attr_con_target" value="SELF" readonly/></td>
+                            <td><input type="text" name="attr_con_effect" value="Increases next action by 20%; name action" readonly /></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="roll" name="roll_def" value="&{template:smt_skill} {{name=DEFEND}} {{type=@{def_type}}} {{element=SUPPORT}} {{cost=None}} {{pot=0}} {{effect=@{def_effect}}} {{hit_roll=AUTO}} {{target_tn=N/A}} {{roll=Guard Active}}">
+                                    DEFEND
+                                </button>
+                            </td>
+                            <td><input type="text" name="attr_def_trait" value="NONE" readonly /></td>
+                            <td><input type="text" name="attr_def_type" value="SUPPORT" readonly /></td>
+                            <td><input type="text" name="attr_def_target" value="SELF" readonly/></td>
+                            <td><input type="text" name="attr_def_effect" value="Increases Dodge TN by 20%" readonly /></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="roll" name="roll_item" value="&{template:smt_skill} {{name=USE ITEM}} {{type=@{item_type}}} {{element=SUPPORT}} {{cost=Item}} {{pot=0}} {{effect=@{item_effect}}} {{hit_roll=AUTO}} {{target_tn=N/A}} {{roll=Item Used}}">
+                                    USE ITEM
+                                </button>
+                            </td>
+                            <td><input type="text" name="attr_item_trait" value="NONE" readonly /></td>
+                            <td><input type="text" name="attr_item_type" value="SUPPORT" readonly /></td>
+                            <td><input type="text" name="attr_item_target" value="1 TARGET" readonly/></td>
+                            <td><input type="text" name="attr_item_effect" value="Use Item; Auto Success" readonly /></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="stat-header">
+                <label> BUFFS/DEBUFFS </label>
+            </div>
+            
+            <div class="table-scroll-container">
+                <table class="smt-table stats-matrix">
+                    <thead>
+                        <tr>
+                            <th>RAKUKAJA</th>
+                            <th>SUKUKAJA</th>
+                            <th>TAKUKAJA</th>
+                            <th>MAKUKAJA</th>
+                            <th>RAKUNDA</th>
+                            <th>SUKUNDA</th>
+                            <th>TARUNDA</th>
+                            <th>WAR CRY</th>
+                            <th>PROVOKE</th>
+                            <th>FOG BREATH</th>
+                            <th>DEBILITATE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="number" name="attr_rakukaja"/></td>
+                            <td><input type="number" name="attr_sukukaja"/></td>
+                            <td><input type="number" name="attr_tarukaja"/></td>
+                            <td><input type="number" name="attr_makukaja"/></td>
+                            <td><input type="number" name="attr_rakunda"/></td>
+                            <td><input type="number" name="attr_sukunda"/></td>
+                            <td><input type="number" name="attr_tarunda"/></td>
+                            <td><input type="number" name="attr_war"/></td>
+                            <td><input type="number" name="attr_provoke"/></td>
+                            <td><input type="number" name="attr_fog"/></td>
+                            <td><input type="number" name="attr_debilitate"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="stat-header">
+                <label> ACTIVE SKILLS (MAX 8) </label>
+            </div>
+
+            <div class="table-scroll-container">
+                <fieldset class="repeating_activeskills">
+                    <table class="smt-table stats-matrix repeating-skills-table" style="margin-bottom: 5px;">
+                        <colgroup>
+                            <col style="width: 13.5%;"/>
+                            <col style="width: 7%;"/>
+                            <col style="width: 7%;"/>
+                            <col style="width: 11%;"/>
+                            <col style="width: 10%;"/>
+                            <col style="width: 10%;"/>
+                            <col style="width: 8%;"/>
+                            <col style="width: 8%;"/>
+                            <col style="width: 40%;"/>
+                            <col style="width: 8%"/>
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>SKILL NAME</th>
+                                <th>REQ</th>
+                                <th>TYPE</th>
+                                <th>ELEMENT</th>
+                                <th>TARGET</th>
+                                <th>COST</th>
+                                <th>POT.</th>
+                                <th>EFFECT</th>
+                                <th>BOOST</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <button type="roll" name="roll_activeskill" value="&{template:smt_skill} {{name=@{skill_name}}} {{type=@{skill_type}}} {{element=@{skill_element}}} {{cost=@{skill_cost}}} {{pot=@{skill_pot}}} {{effect=@{skill_effect}}} {{hit_roll=[[1d100]]}} {{target_tn=?{Action Type|Physical, @{strength_hit}|Magical, @{magic_hit}|Talk, [[@{luck_negotiation}+20]]|Luck, @{luck_tn}}}} {{roll=[[ floor( 1d10 + @{skill_pot} + ?{Damage Type|Physical, (@{physical_power} + @{powerful_strikes}) * @{skill_boost}|Magical, (@{magical_power} + @{powerful_spells}) * @{skill_boost}|None, 0} ) ]]}}">
+                                        <span name="attr_skill_name"></span>
+                                    </button>
+                                </td>
+                                <td><input type="text" name="attr_skill_name" placeholder="Skill Name..." /></td>
+                                <td><input type="text" name="attr_skill_trait" placeholder="Req..." /></td>
+                                <td>
+                                    <select name="attr_skill_type">
+                                        <option value="PHYS ATTACK">PHYS ATTACK</option>
+                                        <option value="MAG ATTACK">MAG ATTACK</option>
+                                        <option value="SPELL">SPELL</option>
+                                        <option value="SUPPORT">SUPPORT</option>
+                                        <option value="TALK">TALK</option>
+                                        <option value="LUCK">LUCK</option>
+                                    </select> 
+                                </td>
+                                <td>
+                                    <select name="attr_skill_element">
+                                    <option value="PHYS">PHYS</option>
+                                    <option value="FIRE">FIRE</option>
+                                    <option value="ICE">ICE</option>
+                                    <option value="ELEC">ELEC</option>
+                                    <option value="FORCE">FORCE</option>
+                                    <option value="ALMIGHTY">ALMIGHTY</option>
+                                    <option value="SUPPORT">SUPPORT</option>
+                                    <option value="RUIN">RUIN</option>
+                                    <option value="MIND">MIND</option>
+                                    <option value="NERVE">NERVE</option>
+                                    <option value="LIGHT">LIGHT</option>
+                                    <option value="DARK">DARK</option>
+                                    <option value="HEALING">HEALING</option>
+                                    <option value="APPROACH">APPROACH</option>    
+                                    <option value="-">-</option>        
+                                    </select>
+                                </td>
+                                <td><input type="text" name="attr_skill_target" placeholder="1 Enemy" /></td>
+                                <td><input type="text" name="attr_skill_cost" placeholder="None" /></td>
+                                <td><input type="number" name="attr_skill_pot" value="0" /></td>
+                                <td><input type="text" name="attr_skill_effect" placeholder="Effect..." /></td>
+                                <td><input type="checkbox" name="attr_skill_boost" value="1.5" /></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </fieldset>
+            </div>
+
+            <div class="stat-header">
+                <label> LEVEL UP SKILLS </label>
+            </div>
+
+            <div class="table-scroll-container">
+                <table class="smt-table stats-matrix repeating-skills-table" style="margin-bottom: 5px;">
+                    <colgroup>
+                        <col style="width: 20%;"/>
+                        <col style="width: 7%;"/>
+                        <col style="width: 11%;"/>
+                        <col style="width: 10%;"/>
+                        <col style="width: 10%;"/>
+                        <col style="width: 8%;"/>
+                        <col style="width: 8%;"/>
+                        <col style="width: 26%;"/>
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>SKILL NAME</th>
+                            <th>REQ</th>
+                            <th>TYPE</th>
+                            <th>ELEMENT</th>
+                            <th>TARGET</th>
+                            <th>COST</th>
+                            <th>POT.</th>
+                            <th>EFFECT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="text" name="attr_lskill_1_name" placeholder="Skill Name..." /></td>
+                            <td><input type="text" name="attr_lskill_1_trait" placeholder="Req..." /></td>
+                            <td>
+                                <select name="attr_lskill_1_type">
+                                    <option value="PHYS ATTACK">PHYS ATTACK</option>
+                                    <option value="MAG ATTACK">MAG ATTACK</option>
+                                    <option value="SPELL">SPELL</option>
+                                    <option value="SUPPORT">SUPPORT</option>
+                                    <option value="TALK">TALK</option>
+                                    <option value="LUCK">LUCK</option>
+                                </select>
+                            </td>
+                            <td>
+                                <select name="attr_lskill_1_element">
+                                    <option value="PHYS">PHYS</option>
+                                    <option value="FIRE">FIRE</option>
+                                    <option value="ICE">ICE</option>
+                                    <option value="ELEC">ELEC</option>
+                                    <option value="FORCE">FORCE</option>
+                                    <option value="ALMIGHTY">ALMIGHTY</option>
+                                    <option value="SUPPORT">SUPPORT</option>
+                                    <option value="RUIN">RUIN</option>
+                                    <option value="MIND">MIND</option>
+                                    <option value="NERVE">NERVE</option>
+                                    <option value="LIGHT">LIGHT</option>
+                                    <option value="DARK">DARK</option>
+                                    <option value="HEALING">HEALING</option>
+                                    <option value="APPROACH">APPROACH</option>
+                                    <option value="-">-</option>        
+                                </select>
+                            </td>
+                            <td><input type="text" name="attr_lskill_1_target" placeholder="1 Enemy" /></td>
+                            <td><input type="text" name="attr_lskill_1_cost" placeholder="None" /></td>
+                            <td><input type="number" name="attr_lskill_1_pot" value="0" /></td>
+                            <td><input type="text" name="attr_lskill_1_effect" placeholder="Effect..." /></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" name="attr_lskill_2_name" placeholder="Skill Name..." /></td>
+                            <td><input type="text" name="attr_lskill_2_trait" placeholder="Req..." /></td>
+                            <td>
+                                <select name="attr_lskill_2_type">
+                                    <option value="PHYS ATTACK">PHYS ATTACK</option>
+                                    <option value="MAG ATTACK">MAG ATTACK</option>
+                                    <option value="SPELL">SPELL</option>
+                                    <option value="SUPPORT">SUPPORT</option>
+                                    <option value="TALK">TALK</option>
+                                    <option value="LUCK">LUCK</option>
+                                </select>
+                            </td>
+                            <td>
+                                <select name="attr_lskill_2_element">
+                                    <option value="PHYS">PHYS</option>
+                                    <option value="FIRE">FIRE</option>
+                                    <option value="ICE">ICE</option>
+                                    <option value="ELEC">ELEC</option>
+                                    <option value="FORCE">FORCE</option>
+                                    <option value="ALMIGHTY">ALMIGHTY</option>
+                                    <option value="SUPPORT">SUPPORT</option>
+                                    <option value="RUIN">RUIN</option>
+                                    <option value="MIND">MIND</option>
+                                    <option value="NERVE">NERVE</option>
+                                    <option value="LIGHT">LIGHT</option>
+                                    <option value="DARK">DARK</option>
+                                    <option value="HEALING">HEALING</option>
+                                    <option value="APPROACH">APPROACH</option> 
+                                    <option value="-">-</option>           
+                                </select>
+                            </td>
+                            <td><input type="text" name="attr_lskill_2_target" placeholder="1 Enemy" /></td>
+                            <td><input type="text" name="attr_lskill_2_cost" placeholder="None" /></td>
+                            <td><input type="number" name="attr_lskill_2_pot" value="0" /></td>
+                            <td><input type="text" name="attr_lskill_2_effect" placeholder="Effect..." /></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" name="attr_lskill_3_name" placeholder="Skill Name..." /></td>
+                            <td><input type="text" name="attr_lskill_3_trait" placeholder="Req..." /></td>
+                            <td>
+                                <select name="attr_lskill_3_type">
+                                    <option value="PHYS ATTACK">PHYS ATTACK</option>
+                                    <option value="MAG ATTACK">MAG ATTACK</option>
+                                    <option value="SPELL">SPELL</option>
+                                    <option value="SUPPORT">SUPPORT</option>
+                                    <option value="TALK">TALK</option>
+                                    <option value="LUCK">LUCK</option>
+                                </select>
+                            </td>
+                            <td>
+                                <select name="attr_lskill_3_element">
+                                    <option value="PHYS">PHYS</option>
+                                    <option value="FIRE">FIRE</option>
+                                    <option value="ICE">ICE</option>
+                                    <option value="ELEC">ELEC</option>
+                                    <option value="FORCE">FORCE</option>
+                                    <option value="ALMIGHTY">ALMIGHTY</option>
+                                    <option value="SUPPORT">SUPPORT</option>
+                                    <option value="RUIN">RUIN</option>
+                                    <option value="MIND">MIND</option>
+                                    <option value="NERVE">NERVE</option>
+                                    <option value="LIGHT">LIGHT</option>
+                                    <option value="DARK">DARK</option>
+                                    <option value="HEALING">HEALING</option>
+                                    <option value="APPROACH">APPROACH</option>   
+                                    <option value="-">-</option>         
+                                </select>
+                            </td>
+                            <td><input type="text" name="attr_lskill_3_target" placeholder="1 Enemy" /></td>
+                            <td><input type="text" name="attr_lskill_3_cost" placeholder="None" /></td>
+                            <td><input type="number" name="attr_lskill_3_pot" value="0" /></td>
+                            <td><input type="text" name="attr_lskill_3_effect" placeholder="Effect..." /></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" name="attr_lskill_4_name" placeholder="Skill Name..." /></td>
+                            <td><input type="text" name="attr_lskill_4_trait" placeholder="Req..." /></td>
+                            <td>
+                                <select name="attr_lskill_4_type">
+                                    <option value="PHYS ATTACK">PHYS ATTACK</option>
+                                    <option value="MAG ATTACK">MAG ATTACK</option>
+                                    <option value="SPELL">SPELL</option>
+                                    <option value="SUPPORT">SUPPORT</option>
+                                    <option value="TALK">TALK</option>
+                                    <option value="LUCK">LUCK</option>
+                                </select>
+                            </td>
+                            <td>
+                                <select name="attr_lskill_4_element">
+                                    <option value="PHYS">PHYS</option>
+                                    <option value="FIRE">FIRE</option>
+                                    <option value="ICE">ICE</option>
+                                    <option value="ELEC">ELEC</option>
+                                    <option value="FORCE">FORCE</option>
+                                    <option value="ALMIGHTY">ALMIGHTY</option>
+                                    <option value="SUPPORT">SUPPORT</option>
+                                    <option value="RUIN">RUIN</option>
+                                    <option value="MIND">MIND</option>
+                                    <option value="NERVE">NERVE</option>
+                                    <option value="LIGHT">LIGHT</option>
+                                    <option value="DARK">DARK</option>
+                                    <option value="HEALING">HEALING</option>
+                                    <option value="APPROACH">APPROACH</option>   
+                                    <option value="-">-</option>         
+                                </select>
+                            </td>
+                            <td><input type="text" name="attr_lskill_4_target" placeholder="1 Enemy" /></td>
+                            <td><input type="text" name="attr_lskill_4_cost" placeholder="None" /></td>
+                            <td><input type="number" name="attr_lskill_4_pot" value="0" /></td>
+                            <td><input type="text" name="attr_lskill_4_effect" placeholder="Effect..." /></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" name="attr_lskill_5_name" placeholder="Skill Name..." /></td>
+                            <td><input type="text" name="attr_lskill_5_trait" placeholder="Req..." /></td>
+                            <td>
+                                <select name="attr_lskill_5_type">
+                                    <option value="PHYS ATTACK">PHYS ATTACK</option>
+                                    <option value="MAG ATTACK">MAG ATTACK</option>
+                                    <option value="SPELL">SPELL</option>
+                                    <option value="SUPPORT">SUPPORT</option>
+                                    <option value="TALK">TALK</option>
+                                    <option value="LUCK">LUCK</option>
+                                </select>
+                            </td>
+                            <td>
+                                <select name="attr_lskill_5_element">
+                                    <option value="PHYS">PHYS</option>
+                                    <option value="FIRE">FIRE</option>
+                                    <option value="ICE">ICE</option>
+                                    <option value="ELEC">ELEC</option>
+                                    <option value="FORCE">FORCE</option>
+                                    <option value="ALMIGHTY">ALMIGHTY</option>
+                                    <option value="SUPPORT">SUPPORT</option>
+                                    <option value="RUIN">RUIN</option>
+                                    <option value="MIND">MIND</option>
+                                    <option value="NERVE">NERVE</option>
+                                    <option value="LIGHT">LIGHT</option>
+                                    <option value="DARK">DARK</option>
+                                    <option value="HEALING">HEALING</option>
+                                    <option value="APPROACH">APPROACH</option>   
+                                    <option value="-">-</option>         
+                                </select>
+                            </td>
+                            <td><input type="text" name="attr_lskill_5_target" placeholder="1 Enemy" /></td>
+                            <td><input type="text" name="attr_lskill_5_cost" placeholder="None" /></td>
+                            <td><input type="number" name="attr_lskill_5_pot" value="0" /></td>
+                            <td><input type="text" name="attr_lskill_5_effect" placeholder="Effect..." /></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" name="attr_lskill_6_name" placeholder="Skill Name..." /></td>
+                            <td><input type="text" name="attr_lskill_6_trait" placeholder="Req..." /></td>
+                            <td>
+                                <select name="attr_lskill_6_type">
+                                    <option value="PHYS ATTACK">PHYS ATTACK</option>
+                                    <option value="MAG ATTACK">MAG ATTACK</option>
+                                    <option value="SPELL">SPELL</option>
+                                    <option value="SUPPORT">SUPPORT</option>
+                                    <option value="TALK">TALK</option>
+                                    <option value="LUCK">LUCK</option>
+                                </select>
+                            </td>
+                            <td>
+                                <select name="attr_lskill_6_element">
+                                    <option value="PHYS">PHYS</option>
+                                    <option value="FIRE">FIRE</option>
+                                    <option value="ICE">ICE</option>
+                                    <option value="ELEC">ELEC</option>
+                                    <option value="FORCE">FORCE</option>
+                                    <option value="ALMIGHTY">ALMIGHTY</option>
+                                    <option value="SUPPORT">SUPPORT</option>
+                                    <option value="RUIN">RUIN</option>
+                                    <option value="MIND">MIND</option>
+                                    <option value="NERVE">NERVE</option>
+                                    <option value="LIGHT">LIGHT</option>
+                                    <option value="DARK">DARK</option>
+                                    <option value="HEALING">HEALING</option>
+                                    <option value="APPROACH">APPROACH</option>
+                                    <option value="-">-</option>                                   
+                                </select>
+                            </td>
+                            <td><input type="text" name="attr_lskill_6_target" placeholder="1 Enemy" /></td>
+                            <td><input type="text" name="attr_lskill_6_cost" placeholder="None" /></td>
+                            <td><input type="number" name="attr_lskill_6_pot" value="0" /></td>
+                            <td><input type="text" name="attr_lskill_6_effect" placeholder="Effect..." /></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 2: DEMOGRAPHICS & TREASURE ================= -->
+        <div class="sheet-page sheet-bio-page">
+
+            <div class="stat-header" style="font-size:14px">
+                <label>ALIGNMENT</label>
+            </div>
+
+            <div class="alignments">
+                <div class="field-group">
+                    <label>LAWFUL</label>
+                    <input type="number" name="attr_alignment_lawful" />
+                </div>
+                <div class="field-group">
+                    <label>LIGHT</label>
+                    <input type="number" name="attr_alignment_light" />
+                </div>
+                <div class="field-group">
+                    <label>NEUTRAL</label>
+                    <input type="number" name="attr_alignment_neutral" />
+                </div>
+                <div class="field-group">
+                    <label>DARK</label>
+                    <input type="number" name="attr_alignment_dark" />
+                </div>
+                <div class="field-group">
+                    <label>CHAOS</label>
+                    <input type="number" name="attr_alignment_chaotic" />
+                </div>
+                <div class="field-group">
+                    <label>HEE-HO</label>
+                    <input type="number" name="attr_alignment_heeho" />
+                </div>
+            </div>
+            
+            <div class="stat-header" style="font-size:14px">
+                <label>BIO</label>
+            </div>
+            
+            <div class="meta-row-b">
+                <div class="field-group">
+                    <label>GENDER</label>
+                    <input type="text" name="attr_gender" />
+                </div>
+                <div class="field-group">
+                    <label>AGE</label>
+                    <input type="text" name="attr_age" />
+                </div>
+            </div>
+
+            <div class="meta-row-c">
+                <div class="field-group">
+                    <label>BACKGROUND 1</label>
+                    <input type="text" name="attr_background_1" />
+                </div>
+                <div class="field-group">
+                    <label> CONTACT GAINED</label>
+                    <input type="text" name="attr_contact_gained" />
+                </div>
+            </div>
+
+            <div class="meta-row-c">
+                <div class="field-group">
+                    <label>BACKGROUND 2</label>
+                    <input type="text" name="attr_background_2" />
+                </div>
+                <div class="field-group">
+                    <label> CONTACT GAINED</label>
+                    <input type="text" name="attr_contact_gained_2" />
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label>GOAL</label>
+                <input type="text" name="attr_goal" placeholder="Why are you here?" />
+            </div>
+            
+            <div class="field-group">
+                <label>REASON</label>
+                <input type="text" name="attr_reason" placeholder="Why are you reshaping the vortex world?" />
+            </div>
+            
+            <div class="field-group">
+                <label>BIO</label>
+                <textarea type="text" name="attr_bio" rows="7"></textarea>
+            </div>
+
+             <div class="stat-header" style="font-size:14px">
+                <label>FACTIONS AND ENDORSEMENT POINTS</label>
+            </div>
+
+            <fieldset class="repeating_factions">
+            <div class="faction-row-grid">
+                <div class="field-group">
+                    <label>FACTION NAME</label>
+                    <input type="text" name="attr_faction_name" placeholder="Name..." />
+                </div>
+                <div class="field-group">
+                    <label>EP</label>
+                    <input type="text" name="attr_faction_EP" placeholder="Points Gained" />
+                </div>
+                <div class="field-group">
+                    <label>RANKING</label>
+                    <input type="text" name="attr_faction_Ranking" placeholder="Ranking" />
+                </div>
+            </div>
+            </fieldset>
+            
+            <div class="stat-header" style="display: flex; justify-content: space-between; align-items: center; padding-top: 8px; margin-bottom: 5px; height: 28px;">
+                <label>INVENTORY</label> 
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <label>MACCA</label>
+                    <input type="number" name="attr_macca" style="height: 28px;" />
+                </div>
+            </div>
+            <div class="field-group">
+                <textarea name="attr_inventory" rows="7" placeholder="Inventory"></textarea>
+            </div>
+            <div class="field-group">
+                <label>NOTES</label>
+                <textarea type="text" name="attr_notes" rows="7"></textarea>
+            </div>
+        </div>
+    
+    <!-- ================= PAGE 3: DEMON CARDS AND SPECIFIC TRAITS ================= -->
+        <div class="sheet-page sheet-demon-page">
+
+        <div class="stat-header">
+            <label>DEMON CLASS SPECIFIC</label>
+        </div>
+
+        <div class="meta-row-b">
+            <div class="field-group">
+                <label>EVOLUTION PATH</label>
+                <input type="text" name="attr_evolution" />
+            </div>
+            <div class="field-group">
+                <label>FAVORED STAT</label>
+                <input type="text" name="attr_favored_stat" />
+            </div>
+        </div>
+
+        <div class="field-group">
+            <label>FUSION PATH (OPTIONAL-TRACK YOUR JOURNEY)</label>
+            <input type="text" name="attr_fusion" />
+        </div>
+
+            <div class="stat-sub-header">
+                <label>INHERIT TRAITS</label>
+            </div>
+
+            <fieldset class="inherit">
+                <div class="field-group">
+                    <label>MOUTH</label>
+                    <input type="text" name="attr_inherit_mouth"/>
+                </div>
+                <div class="field-group">
+                    <label>EYE</label>
+                    <input type="text" name="attr_inherit_eye"/>
+                </div>
+                <div class="field-group">
+                    <label>LUNGE</label>
+                    <input type="text" name="attr_inherit_lunge"/>
+                </div>
+                <div class="field-group">
+                    <label>CLAW</label>
+                    <input type="text" name="attr_inherit_claw"/>
+                </div>
+                <div class="field-group">
+                    <label>WEAPON</label>
+                    <input type="text" name="attr_inherit_weapon"/>
+                </div>
+                <div class="field-group">
+                    <label>WING</label>
+                    <input type="text" name="attr_inherit_wing"/>
+                </div>
+                <div class="field-group">
+                    <label>SPEECH</label>
+                    <input type="text" name="attr_inherit_speech"/>
+                </div>
+            </fieldset>
+
+
+            <div class="stat-header">
+                <label>DEMON CARDS (STOCK) - NOT DEMON CLASS SPECIFIC</label>
+            </div>
+
+       <fieldset class="repeating_demons">
+            <div class="demon-row-grid">
+                <div class="field-group">
+                    <label>DEMON NAME</label>
+                    <input type="text" name="attr_demon_name" placeholder="Name..." />
+                </div>
+                <div class="field-group">
+                    <label>LEVEL</label>
+                    <input type="text" name="attr_demon_level" placeholder="Level" />
+                </div>
+                <div class="field-group">
+                    <label>ALIGNMENT</label>
+                    <input type="text" name="attr_demon_alignment" placeholder="Alignment..." />
+                </div>
+                <div class="field-group">
+                    <label>CLAN</label>
+                    <input type="text" name="attr_demon_clan" placeholder="Clan..." />
+                </div>
+                <div class="field-group">
+                    <label>ABILITIES</label>
+                    <input type="text" name="attr_demon_abilities" placeholder="Notable skills..." />
+                </div>
+            </div>
+        </fieldset>
+    </div>
+
+
+
+    <!-- ================= PAGE 4: FIEND MAGATAMA AND SPECIFIC TRAITS ================= -->
+    <div class="sheet-page sheet-fiend-page">
+        
+            <div class="stat-header">
+                <label> EQUIPPED MAGATAMA </label>
+                <input type="text" name="attr_magatama_name" />
+            </div>
+
+            <fieldset>
+                    <div class="magatama-row-grid-a">
+                    <div class="field-group">
+                        <label> STRENGTH </label>
+                        <input type="text" name="attr_magatama_strength"/>
+                    </div>
+                    <div class="field-group">
+                        <label> MAGIC </label>
+                        <input type="text" name="attr_magatama_magic"/>
+                    </div>
+                    <div class="field-group">
+                        <label> VITALITY </label>
+                        <input type="text" name="attr_magatama_vitality"/>
+                    </div>
+                    <div class="field-group">
+                        <label> AGILITY </label>
+                        <input type="text" name="attr_magatama_agility"/>  
+                    </div>
+                    <div class="field-group">
+                        <label> LUCK </label>
+                        <input type="text" name="attr_magatama_luck"/>     
+                    </div>
+                </div>  
+                <div class="magatama-row-grid-b">
+                    <div class="field-group">
+                        <label> AFFINITIES </label>
+                        <input type="text" name="attr_magatama_affinities" placeholder="e.g. Null Fire, Weak Ice" />
+                    </div>
+                    <div class="field-group">
+                        <label>LEARNED SKILLS</label>
+                        <input type="text" name="attr_magatama_skills" placeholder="Skills unlocked..." />
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="stat-header">
+                <label>INGESTED MAGATAMA</label>
+            </div>
+
+            <fieldset class="repeating_ingestedmagatama">
+                <div class="magatama-row-grid-d">
+                    <div class="field-group">
+                        <label>MAGATAMA</label>
+                        <input type="text" name="attr_magatama_name" placeholder="Name..." />
+                    </div>
+                    <div class="field-group">
+                        <label>STRENGTH</label>
+                        <input type="text" name="attr_magatama_strength" />
+                    </div>
+                    <div class="field-group">
+                        <label>MAGIC</label>
+                        <input type="text" name="attr_magatama_magic"  />
+                    </div>
+                    <div class="field-group">
+                        <label>VITALITY</label>
+                        <input type="text" name="attr_magatama_vitality" />
+                    </div>
+                    <div class="field-group">
+                        <label>AGILITY</label>
+                        <input type="text" name="attr_magatama_agility" />
+                    </div>
+                    <div class="field-group">
+                        <label>LUCK</label>
+                        <input type="text" name="attr_magatama_luck" />
+                    </div>
+                </div>  
+                <div class="magatama-row-grid-b">
+                    <div class="field-group">
+                        <label>AFFINITIES</label>
+                        <input type="text" name="attr_magatama_affinities" placeholder="e.g. Null Fire, Weak Ice" />
+                    </div>
+                    <div class="field-group">
+                        <label>LEARNED SKILLS</label>
+                        <input type="text" name="attr_magatama_skills" placeholder="Skills unlocked..." />
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="stat-header">
+                <label> ACQUIRED MAGATAMA</label>
+            </div>
+
+            <fieldset class="repeating_magatama">
+                <div class="magatama-row-grid-c">
+                    <div class="field-group">
+                        <label>MAGATAMA</label>
+                        <input type="text" name="attr_magatama_name" placeholder="Name..." />
+                    </div>
+                    <div class="field-group">
+                        <label> AFFINITIES </label>
+                        <input type="text" name="attr_magatama_affinities" placeholder="e.g. Null Fire, Weak Ice" />
+                    </div>
+                    <div class="field-group">
+                        <label>NOTES</label>
+                        <input type="text" name="attr_magatama_notes" placeholder="Notes..." />
+                    </div>
+                    </div>
+            </fieldset>
+    </div>
+
+
+    <!-- ================= PAGE 5: HUMAN GEAR AND TRAITS ================= -->
+        <div class="sheet-page sheet-human-page">
+
+            <div class="stat-header">
+                <label>SUBCLASS</label>
+                <input type="text" name="attr_human_subclass" />
+            </div>
+            <div class="field-group">
+                <textarea name="attr_subclass_info" rows="6" placeholder="Skills or other information..."></textarea>
+            </div>
+            <div class="stat-header" style="margin-top: 15px;">
+                <label>EQUIPPED GEAR</label>
+            </div>
+
+            <fieldset class="repeating_gear">
+                <div class="gear-row-grid">
+                    <div class="field-group">
+                        <label>GEAR</label>
+                        <input type="text" name="attr_gear_name" placeholder="Item name..." />
+                    </div>
+                    <div class="field-group">
+                        <label>TYPE</label>
+                        <select name="attr_gear_type">
+                            <option value="Weapon">Weapon</option>
+                            <option value="Gun">Gun</option>
+                            <option value="Armor">Armor</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label>SLOT</label>
+                        <select name="attr_gear_slot">
+                            <option value="WEAPON">WEAPON</option>
+                            <option value="GUN">GUN</option>
+                            <option value="HEAD GEAR">HEAD ARMOR</option>
+                            <option value="BODY GEAR">BODY ARMOR</option>
+                            <option value="BOOTS">LEG ARMOR</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label>STATS</label>
+                        <input type="text" name="attr_gear_stats" placeholder="Stat bonuses..." />
+                    </div>
+                    <div class="field-group">
+                        <label>EFFECT</label>
+                        <input type="text" name="attr_gear_effect" placeholder="Special Effects..." />
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="stat-header" style="margin-top: 15px;">
+                <label>ACQUIRED GEAR </label>
+            </div>
+
+            <div class="field-group">
+                <textarea name="attr_gear_acquired" rows="10" placeholder="List any other gear acquired..."></textarea>
+            </div>
+        </div>
+
+<!-- ================= PAGE 7: NPC ================= -->
+    <div class="sheet-page sheet-npc-page">
+        
+        <div class="npc-sheet-container" style="border: 2px solid #444; padding: 10px; background: #1a1a1a; color: #fff;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid #444; padding-bottom: 8px; margin-bottom: 8px;">
+                <input type="text" name="attr_character_name" placeholder="Enemy Name" style="font-weight: bold; flex: 1; min-width: 0; margin: 0;" />
+                <div style="display: flex; align-items: center; gap: 6px; white-space: nowrap;">
+                    <label style="display: inline-block; width: auto; margin: 0; padding: 0; color: #fff;">LVL</label>
+                    <input type="number" name="attr_level" value="1" style="width: 45px; margin: 0;" />
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px; white-space: nowrap;">
+                    <label style="display: inline-block; width: auto; margin: 0; padding: 0; color: #fff;">CLAN</label>
+                    <input type="text" name="attr_clan" value="" style="width: 85px; margin: 0;" />
+                </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; background: #2a2a2a; padding: 6px 8px; margin-bottom: 8px; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <label style="display: inline-block; width: auto; margin: 0; padding: 0; color: #fff;">GENDER</label>
+                    <input type="text" name="attr_gender" value="" style="width: 85px; margin: 0;" />
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <label style="display: inline-block; width: auto; margin: 0; padding: 0; color: #fff;">AGE</label>
+                    <input type="text" name="attr_age" value="" style="width: 45px; margin: 0;" />
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <label style="display: inline-block; width: 100%; width: auto; margin: 0; padding: 0; color: #fff;">BEHAVIOR</label>
+                    <input type="text" name="attr_behavior" value="" style="width: 85px; margin: 0;" />
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <label style="display: inline-block; width: auto; margin: 0; padding: 0; color: #fff;">ALIGNMENT</label>
+                    <input type="text" name="attr_alignment" value="" style="width: 105px; margin: 0;" />
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #2a2a2a; padding: 6px 8px; margin-bottom: 8px;">
+                <div style="display: flex; align-items: center; gap: 6px; white-space: nowrap;">
+                    <label style="display: inline-block; width: auto; margin: 0; padding: 0; color: #fff;">EVOLUTION?</label>
+                    <input type="checkbox" name="attr_evolution" style="margin: 0;" />
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0;">
+                    <label style="display: inline-block; width: auto; margin: 0; padding: 0; color: #fff; white-space: nowrap;">EVOLUTION PATH</label>
+                    <input type="text" name="attr_evolution_path" value="" style="flex: 1; min-width: 0; margin: 0;" />
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-around; background: #2a2a2a; padding: 6px 8px; margin-bottom: 8px; align-items: center; gap: 8px;">
+                <div style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
+                    <label style="display: inline-block; width: auto; margin: 0 2px 0 0; padding: 0; color: #fff;">HP</label>
+                    <input type="number" name="attr_hp" value="" style="width: 50px; margin: 0;" /> / 
+                    <input type="number" name="attr_hp_max" value="" style="width: 50px; margin: 0;" />
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
+                    <label style="display: inline-block; width: auto; margin: 0 2px 0 0; padding: 0; color: #fff;">MP</label>
+                    <input type="number" name="attr_mp" value="" style="width: 50px; margin: 0;" /> / 
+                    <input type="number" name="attr_mp_max" value="" style="width: 50px; margin: 0;" />
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
+                    <label style="display: inline-block; width: auto; margin: 0 2px 0 0; padding: 0; color: #fff;">FATE</label>
+                    <input type="number" name="attr_fate_points" value="" style="width: 45px; margin: 0;" /> / 
+                    <input type="number" name="attr_fate_points_max" value="" style="width: 45px; margin: 0;" />
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-around; background: #2a2a2a; padding: 6px 8px; margin-bottom: 8px; align-items: center; gap: 8px;">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <label style="display: inline-block; width: auto; margin: 0; padding: 0; color: #fff;">EXPERIENCE</label>
+                    <input type="number" name="attr_npc_exp" value="" style="width: 55px; margin: 0;" />
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <label style="display: inline-block; width: auto; margin: 0; padding: 0; color: #fff;">MACCA</label>
+                    <input type="number" name="attr_npc_macca" value="" style="width: 55px; margin: 0;" />
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <label style="display: inline-block; width: auto; margin: 0; padding: 0; color: #fff;">TREASURE</label>
+                    <input type="text" name="attr_npc_treasure" value="" style="width: 95px; margin: 0;" />
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; text-align: center; margin-bottom: 8px;">
+                <div>
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 4px; margin-bottom: 4px;">
+                        <label style="display: inline-block; width: auto; margin: 0; padding: 0; font-size: 10px; color: #fff;">Fav?</label>
+                        <input type="checkbox" name="attr_fav_st" style="margin: 0;" />
+                        <label style="display: inline-block; width: auto; margin: 0; padding: 0; font-size: 10px; color: #fff;">ST</label>
+                    </div>
+                    <input type="number" name="attr_strength" value="" style="width: 100%; box-sizing: border-box; text-align: center; margin: 0;" />
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 4px; margin-bottom: 4px;">
+                        <label style="display: inline-block; width: auto; margin: 0; padding: 0; font-size: 10px; color: #fff;">Fav?</label>
+                        <input type="checkbox" name="attr_fav_ma" style="margin: 0;" />
+                        <label style="display: inline-block; width: auto; margin: 0; padding: 0; font-size: 10px; color: #fff;">MA</label>
+                    </div>
+                    <input type="number" name="attr_magic" value="" style="width: 100%; box-sizing: border-box; text-align: center; margin: 0;" />
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 4px; margin-bottom: 4px;">
+                        <label style="display: inline-block; width: auto; margin: 0; padding: 0; font-size: 10px; color: #fff;">Fav?</label>
+                        <input type="checkbox" name="attr_fav_vi" style="margin: 0;" />
+                        <label style="display: inline-block; width: auto; margin: 0; padding: 0; font-size: 10px; color: #fff;">VI</label>
+                    </div>
+                    <input type="number" name="attr_vitality" value="" style="width: 100%; box-sizing: border-box; text-align: center; margin: 0;" />
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 4px; margin-bottom: 4px;">
+                        <label style="display: inline-block; width: auto; margin: 0; padding: 0; font-size: 10px; color: #fff;">Fav?</label>
+                        <input type="checkbox" name="attr_fav_ag" style="margin: 0;" />
+                        <label style="display: inline-block; width: auto; margin: 0; padding: 0; font-size: 10px; color: #fff;">AG</label>
+                    </div>
+                    <input type="number" name="attr_agility" value="" style="width: 100%; box-sizing: border-box; text-align: center; margin: 0;" />
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 4px; margin-bottom: 4px;">
+                        <label style="display: inline-block; width: auto; margin: 0; padding: 0; font-size: 10px; color: #fff;">Fav?</label>
+                        <input type="checkbox" name="attr_fav_lu" style="margin: 0;" />
+                        <label style="display: inline-block; width: auto; margin: 0; padding: 0; font-size: 10px; color: #fff;">LU</label>
+                    </div>
+                    <input type="number" name="attr_luck" value="" style="width: 100%; box-sizing: border-box; text-align: center; margin: 0;" />
+                </div>
+            </div>
+                  <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; text-align: center; margin-bottom: 8px;">
+                <div>
+                    <label style="font-size: 10px;">PHYS RES</label>
+                    <input type="number" name="attr_physical_resistance" value="" style="width: 100%; text-align: center;" />
+                </div>
+                <div>
+                    <label style="font-size: 10px;">MAG RES</label>
+                    <input type="number" name="attr_magical_resistance" value="" style="width: 100%; text-align: center;" />
+                </div>
+                <div>
+                    <label style="font-size: 10px;">PHYS POWER</label>
+                    <input type="number" name="attr_physical_power" value="" style="width: 100%; text-align: center;" />
+                </div>
+                <div>
+                    <label style="font-size: 10px;">MAG POWER</label>
+                    <input type="number" name="attr_magical_power" value="" style="width: 100%; text-align: center;" />
+                </div>
+                <div>
+                    <label style="font-size: 10px;">PHYS CRIT</label>
+                    <input type="number" name="attr_physical_critical" value="" style="width: 100%; text-align: center;" />
+                </div>
+            </div>
+            <div style="margin-bottom: 8px;">
+                <label style="font-size: 11px; display: block; margin-bottom: 2px;">AFFINITIES (Weak / Resist / Null / Repel / Drain)</label>
+                <input type="text" name="attr_affinities" placeholder="Phys: Strong, Fire: Wk, Ice: Null" style="width: 100%; font-size: 11px;" />
+            </div>
+        </div>
+            <fieldset class="repeating_npc-skills">
+            <div style="display: flex; flex-direction: column; gap: 4px; background: #222; padding: 6px; border: 1px solid #444; margin-bottom: 6px;">
+                <div style="display: flex; gap: 4px; align-items: center;">
+                    <button type="roll" name="roll_npc_skill" value="&{template:smt_skill} {{name=@{npc_skill_name}}} {{type=@{npc_skill_type}}} {{element=@{npc_skill_element}}} {{cost=@{npc_skill_cost}}} {{pot=@{npc_skill_pot}}} {{effect=@{npc_skill_effect}}} {{hit_roll=[[1d100]]}} {{target_tn=?{Action Type|Physical, @{strength_hit}|Magical, @{magic_hit}|Talk, [[@{luck_negotiation}+20]]|Luck, @{luck_tn}}}} {{roll=[[ floor(1d10 + @{npc_skill_pot} + ?{Damage Type|Physical, @{physical_power}|Magical, @{magical_power}|None, 0} + @{npc_powerful})* @{npc_boost} ]]}}" style="font-size: 10px; padding: 2px 6px;">Roll</button>
+                    <input type="text" name="attr_npc_skill_name" placeholder="Skill Name..." style="flex-grow: 2;" /> 
+                    <select name="attr_npc_skill_type" style="font-size: 10px; width: 85px;">
+                        <option value="PHYS ATTACK">PHYS ATTACK</option>
+                        <option value="MAG ATTACK">MAG ATTACK</option>
+                        <option value="SPELL">SPELL</option>
+                        <option value="SUPPORT">SUPPORT</option>
+                        <option value="TALK">TALK</option>
+                        <option value="LUCK">LUCK</option>
+                    </select>
+                    <select name="attr_npc_skill_element" style="flex-grow: 1; font-size: 10px;">
+                        <option value="PHYS">PHYS</option>
+                        <option value="FIRE">FIRE</option>
+                        <option value="ICE">ICE</option>
+                        <option value="ELEC">ELEC</option>
+                        <option value="FORCE">FORCE</option>
+                        <option value="ALMIGHTY">ALMIGHTY</option>
+                        <option value="SUPPORT">SUPPORT</option>
+                        <option value="RUIN">RUIN</option>
+                        <option value="MIND">MIND</option>
+                        <option value="NERVE">NERVE</option>
+                        <option value="LIGHT">LIGHT</option>
+                        <option value="DARK">DARK</option>
+                        <option value="HEALING">HEALING</option>
+                        <option value="APPROACH">APPROACH</option>
+                        <option value="-">-</option>        
+                    </select>
+                    <input type="text" name="attr_npc_skill_cost" placeholder="Cost" style="width: 45px; font-size: 10px;" />         
+                    <div style="display: flex; align-items: center; gap: 2px;">
+                        <label style="font-size: 9px; color: #aaa;">POT:</label>
+                        <input type="number" name="attr_npc_skill_pot" value="0" style="width: 35px; text-align: center; font-size: 10px;" />
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 2px; background: #151515; padding: 2px 4px; border: 1px solid #333;">
+                        <input type="checkbox" name="attr_npc_powerful" value="1d10" title="Powerful Strikes/Spells" style="margin: 0; cursor: pointer;" />
+                        <label style="font-size: 8px; color: #00ffc8; cursor: pointer;">PWR</label>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 2px; background: #151515; padding: 2px 4px; border: 1px solid #333;">
+                        <input type="checkbox" name="attr_npc_boost" value="1.5" title="Boost" style="margin: 0; cursor: pointer;" />
+                        <label style="font-size: 8px; color: #00ffc8; cursor: pointer;">BST</label>
+                    </div>
+                </div>
+                <div>
+                    <input type="text" name="attr_npc_skill_effect" placeholder="Effect details (e.g. Medium Phys damage, high crit rate)..." style="width: 100%; font-size: 10px; background: #1a1a1a; color: #ddd;" />
+                </div>
+                </div>
+            </fieldset>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- ======== JAVASCRIPT =========== -->
+
+<script type="text/worker">
+on("change:level change:character_class change:hp_mult change:mp_mult change:strength_base change:strength_mod change:magic_base change:magic_mod change:vitality_base change:vitality_mod change:agility_base change:agility_mod change:luck_base change:luck_mod remove:repeating_gear insert:repeating_gear change:repeating_gear change:rakukaja change:sukukaja change:tarukaja change:luster change:rakunda change:sukunda change:tarunda change:war change:provoke change:debilitate", function() {
+    
+    getAttrs([
+        "level", "character_class", "hp_mult", "mp_mult", "initiative",
+        "strength_base", "strength_mod",
+        "magic_base", "magic_mod",
+        "vitality_base", "vitality_mod",
+        "agility_base", "agility_mod",
+        "luck_base", "luck_mod",
+        "rakukaja", "rakunda",
+        "sukukaja", "sukunda",
+        "tarukaja", "tarunda",
+        "war", "makukaja", "debilitate", "provoke", "fog"
+    ], function(values) {
+        
+        let lvl = parseInt(values.level) || 1;
+        let charClass = (values.character_class || "human").toLowerCase();
+        let hpmultiplier = parseInt(values.hp_mult) || 6; 
+        let mpmultiplier = parseInt(values.mp_mult) || 3;
+        
+        let st = (parseInt(values.strength_base) || 0) + (parseInt(values.strength_mod) || 0);
+        let ma = (parseInt(values.magic_base) || 0) + (parseInt(values.magic_mod) || 0);
+        let vi = (parseInt(values.vitality_base) || 0) + (parseInt(values.vitality_mod) || 0);
+        let ag = (parseInt(values.agility_base) || 0) + (parseInt(values.agility_mod) || 0);
+        let lu = (parseInt(values.luck_base) || 0) + (parseInt(values.luck_mod) || 0);
+
+        let raku = (parseInt(values.rakukaja) || 0)
+        let suku = (parseInt(values.sukukaja) || 0)     
+        let taru = (parseInt(values.tarukaja) || 0)    
+        let makukaja = (parseInt(values.makukaja) || 0)
+        let rakun = (parseInt(values.rakunda) || 0)
+        let sukun = (parseInt(values.sukunda) || 0)
+        let tarun = (parseInt(values.tarunda) || 0) 
+        let war = (parseInt(values.war) || 0) 
+        let provoke = (parseInt(values.provoke) || 0) 
+        let deb = (parseInt(values.debilitate) || 0)
+        let fog = (parseInt(values.fog) || 0)
+        
+        let baseExp = Math.pow(lvl+1, 3);
+        let expNext = baseExp; 
+        
+        if (charClass.includes("human")) {
+            expNext = baseExp * 0.8;
+        } else if (charClass.includes("demon")) {
+            expNext = baseExp * 1.3;
+        }
+        expNext = Math.round(expNext);
+
+        getSectionIDs("repeating_gear", function(idarray) {
+            let attrNames = [];
+            idarray.forEach(id => {
+                attrNames.push(`repeating_gear_${id}_gear_type`);
+                attrNames.push(`repeating_gear_${id}_gear_stats`);
+            });
+            
+            getAttrs(attrNames, function(gearValues) {
+                let weaponBonus = 0;
+                let gunBonus = 0;
+                let armorBonus = 0;
+                
+                idarray.forEach(id => {
+                    let gType = (gearValues[`repeating_gear_${id}_gear_type`] || "").trim().toLowerCase();
+                    let gStats = parseInt(gearValues[`repeating_gear_${id}_gear_stats`]) || 0;
+                    
+                    if (gType === "weapon") {
+                        weaponBonus += gStats;
+                    } else if (gType === "gun") {
+                        gunBonus += gStats;
+                    } else if (gType === "armor") {
+                        armorBonus += gStats;
+                    }
+                });
+                
+                let st_tn = (st * 5) + lvl + suku - sukun - deb - fog;
+                let ma_tn = (ma * 5) + lvl + suku + makukaja - sukun - deb - fog;
+                let vi_tn = (vi * 5) + lvl;
+                let ag_tn = (ag * 5) + lvl;
+                let lu_tn = (lu * 5) + lvl;
+                
+                let dodge_tn = ag + 10 + suku - sukun - deb - fog;
+                let init = ag;
+                let nego_tn = (lu * 2) + 20;
+                let scout_tn = (lu * 2) + 40;
+                
+                let hp_max = (vi + lvl) * hpmultiplier;
+                let mp_max = (ma + lvl) * mpmultiplier;
+                
+                let phys_power = (st + lvl) + weaponBonus + taru + provoke - tarun - deb - war;
+                let gun_power = (ag + lvl) + gunBonus + taru + provoke - tarun - deb - war;
+                let mag_power = ma + lvl + taru + makukaja + provoke - tarun - deb - war;
+
+                let physical_res = Math.floor((vi + lvl) / 2) + armorBonus + raku - provoke - deb;
+                let magical_res = Math.floor((ma + lvl) / 2) + raku - provoke - deb;
+
+                let physical_critical = Math.floor(st_tn * 0.10);
+                let fate_points_max = Math.floor((lu / 5) + 5);
+                
+                setAttrs({
+                    "strength": st,
+                    "strength_tn": st_tn,
+                    "strength_hit": st_tn,
+                    
+                    "magic": ma,
+                    "magic_tn": ma_tn,
+                    "magic_hit": ma_tn,
+                    
+                    "vitality": vi,
+                    "vitality_tn": vi_tn,
+                    "vitality_defense": vi_tn,
+                    
+                    "agility": ag,
+                    "agility_tn": ag_tn,
+                    "agility_dodge": dodge_tn,
+                    
+                    "luck": lu,
+                    "luck_tn": lu_tn,
+                    "luck_negotiation": nego_tn,
+                    "scout_tn": scout_tn,
+                    
+                    "hp_max": hp_max,
+                    "mp_max": mp_max,
+                    "fate_points_max": fate_points_max,
+                    
+                    "experience_next": expNext,
+                    
+                    "physical_power": phys_power,
+                    "gun_power": gun_power,
+                    "magical_power": mag_power,
+
+                    "physical_resistance": physical_res,
+                    "magical_resistance": magical_res,
+
+                    "physical_critical": physical_critical,
+                    "initiative": init
+                });
+            });
+        });
+    });
+});
+</script>
+
+<!----=============   Card Template ==================-->
+
+<rolltemplate class="sheet-rolltemplate-smt_skill">
+    <table style="width: 100%; border: 2px solid #000; background: #111111; color: #ffffff; font-family: 'Cinzel', Helvetica, Arial, sans-serif; box-shadow: 3px 3px 0px #00ffc8; border-collapse: collapse; margin: 2px 0;">
+        {{#name}}
+        <tr>
+            <th colspan="2" style="background:  #ffffff; color: #04128ff0 !important;font-weight: 900; font-size: 14px; padding: 6px 8px; letter-spacing: 1px; border-bottom: 2px solid #000; text-align: left;">{{name}}</th>
+        </tr>
+        {{/name}}
+        
+        <tr>
+            <td colspan="2" style="background: #1a1a1a; border-bottom: 1px solid #333; padding: 6px 8px;">
+                {{#type}}<span style="background: #00ffc8; color: #000000; font-weight: bold; font-size: 10px; padding: 2px 6px; margin-right: 4px;">{{type}}</span>{{/type}}
+                {{#element}}<span style="background: #00ffc8; color: #000000; font-weight: bold; font-size: 10px; padding: 2px 6px; margin-right: 4px;">{{element}}</span>{{/element}}
+            </td>
+        </tr>
+        
+        <tr>
+            {{#pot}}<td style="background: #1a1a1a; border-bottom: 1px solid #333; padding: 6px 8px; font-size: 11px;"><strong>POT:</strong> {{pot}}</td>{{/pot}}
+            {{#cost}}<td style="background: #1a1a1a; border-bottom: 1px solid #333; padding: 6px 8px; font-size: 11px;"><strong>COST:</strong> {{cost}}</td>{{/cost}}
+        </tr>
+        
+        {{#effect}}
+        <tr>
+            <td colspan="2" style="background: #222222; border-left: 3px solid #00ffc8; border-bottom: 1px solid #333; color: #ddd; padding: 6px 8px; font-size: 11px;">{{effect}}</td>
+        </tr>
+        {{/effect}}
+        
+        {{#hit_roll}}
+        <tr>
+            <td style="background: #1a1a1a; font-weight: bold; padding: 6px 8px; font-size: 11px;">HIT CHECK (TN: {{target_tn}}):</td>
+            <td style="background: #1a1a1a; font-weight: bold; color: #4da6ff; text-align: right; padding: 6px 8px; font-size: 13px;">{{hit_roll}}</td>
+        </tr>
+        {{/hit_roll}}
+        
+        {{#roll}}
+        <tr>
+            <td style="background: #1a1a1a; font-weight: bold; padding: 6px 8px; font-size: 11px;">ACTION ROLL:</td>
+            <td style="background: #1a1a1a; font-weight: bold; color: #4da6ff; text-align: right; padding: 6px 8px; font-size: 13px;">{{roll}}</td>
+        </tr>
+        {{/roll}}
+    </table>
+</rolltemplate>

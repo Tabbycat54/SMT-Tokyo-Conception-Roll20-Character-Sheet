@@ -1,0 +1,636 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap');
+
+.smt-sheet {
+    max-width: 800px;
+    margin: 20px auto;
+    background: #fff;
+    border: 3px solid #000;
+    padding: 10px;
+    font-family: 'Cinzel', serif;
+    box-sizing: border-box;
+}
+
+.sheet-header-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+h1.logo-main {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 900;
+    font-style: italic;
+    background: #000;
+    color: #fff;
+    padding: 5px 1px;
+    letter-spacing: 1px;
+    text-align: center;
+    clip-path: polygon(90% 100%, 0% 90%, 10% 25%, 100% 0%);
+}
+
+.subtitle2 {
+    font-size: 8px;
+    display: block;
+    font-weight: bold;
+    color: #fff;
+    letter-spacing: 0.5px;
+    background: #000;
+    text-align: center;
+    padding: 0px 3px;
+    margin-top: -10px;
+    clip-path: polygon(90% 90%, 0% 80%, 0% 0%, 90% 51%);
+}
+
+.subtitle {
+    font-size: 10px;
+    display: block;
+    font-weight: bold;
+    color: transparent;
+    -webkit-text-stroke: 1px #1ded9af5;
+    -webkit-text-stroke-color: #1589bb;
+    -webkit-text-fill-color: #fff;
+    letter-spacing: 0.5px;
+    background: #000;
+    text-align: center; 
+    font-style: italic;
+    clip-path: polygon(85% 90%, 5% 80%, 0% 0%, 90% 0%);
+    margin-top: -8px;
+}
+
+.tab-switch {
+    display: none;
+}
+
+.sheet-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #000;
+    padding-bottom: 8px;
+}
+
+.tab-btn {
+    background: #222;
+    color: #fff;
+    padding: 6px 12px;
+    font-weight: bold;
+    font-size: 9px;
+    cursor: pointer;
+    border: 1.5px solid #000;
+}
+
+.sheet-page {
+    display: none;
+}
+
+#tab-combat:checked ~ .sheet-combat-page {
+    display: block;
+}
+
+#tab-bio:checked ~ .sheet-bio-page {
+    display: block;
+}
+
+#tab-demon:checked ~ .sheet-demon-page {
+    display: block;
+}
+
+#tab-fiend:checked ~ .sheet-fiend-page {
+    display: block;
+}
+
+#tab-human:checked ~ .sheet-human-page {
+    display: block;
+}
+
+#tab-skills:checked ~ .sheet-skills-page {
+    display: block;
+}
+
+#tab-npc:checked ~ .sheet-npc-page {
+    display: block;
+}
+
+#tab-combat:checked ~ .sheet-tabs label[for="tab-combat"],
+#tab-skills:checked ~ .sheet-tabs label[for="tab-skills"],
+#tab-bio:checked ~ .sheet-tabs label[for="tab-bio"],
+#tab-demon:checked ~ .sheet-tabs label[for="tab-demon"],
+#tab-fiend:checked ~ .sheet-tabs label[for="tab-fiend"],
+#tab-human:checked ~ .sheet-tabs label[for="tab-human"]
+#tab-npc:checked ~ .sheet-tabs label[for="tab-npc"] {
+    background: #000;
+    color: #1589bb;
+    border-bottom: 2px solid #1589bb;
+}
+
+.meta-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.meta-row-b {
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.meta-row-c {
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+    margin-top: 5px;
+}
+
+.meta-row-d {
+    display: grid;
+    grid-template-columns: 2fr 8px 2fr 2fr;
+    margin-top: 5px;
+}
+
+.meta-row-e {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 6px 1fr 1fr 1fr 6px 1fr 1fr;
+    margin-top: 5px;
+}
+
+.meta-row-f {
+    display: grid;
+    grid-template-columns: 2fr 6px 2fr;
+    margin-top: 5px;
+}
+
+.meta-row-f {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap:8px;
+    margin-top: 5px;
+}
+
+.center-button {
+    display: block;
+    margin: 6 auto;
+    text-align: center;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    margin-top: 5px;
+}
+
+.field-group label {
+    background: #000;
+    color: #fff;
+    font-size: 9px;
+    padding: 2px 5px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.field-group select {
+    border: 1.5px solid #000;
+    border-top: none;
+    padding: 4px;
+    font-size: 11px;
+    background: #fafafa;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.field-group input[type="text"],
+.field-group input[type="number"],
+.field-group textarea {
+    border: 1.5px solid #000;
+    border-top: none;
+    padding: 4px;
+    font-size: 11px;
+    background: #fafafa;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.stat-header {
+    display: flex;
+    background: #000;
+    color: #fff;
+    font-size: 14px;
+    padding: 10px 5px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+    text-align: center !important;
+    align-items: center !important;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.stat-sub-header {
+    background: #000;
+    color: #fff;
+    font-size: 12px;
+    padding: 5px 5px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin-top: 5px;
+    text-align: center !important;
+}
+
+.stat-header input[type="text"] {
+    flex: 1;
+    max-width:70%;
+}
+
+.alignments {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+    gap:1px;
+    margin-top: 0px;
+}
+
+.inherit {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    gap:1px;
+    margin-top: 0px;
+}
+
+.affinities {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap:1px;
+    margin-top: 0px;
+}
+
+.sheet-content .repitem {
+    border: 1.5px solid #000;
+    padding: 6px;
+    margin-bottom: 6px;
+    background: #fafafa;
+}
+
+.gear-row-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 6px;
+}
+
+.magatama-row-grid-a {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 6px;
+}
+
+.magatama-row-grid-b {
+    display: grid;
+    grid-template-columns: 5fr 3fr;
+    gap: 6px;
+}
+
+.magatama-row-grid-c {
+    display: grid;
+    grid-template-columns: 2fr 2fr 3fr;
+    gap: 6px;
+}
+
+.magatama-row-grid-d {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr 1fr 1fr 1fr;
+    gap: 6px;
+}
+
+.demon-row-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 2fr 2fr 3fr;
+    gap: 6px;
+}
+
+.faction-row-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 2fr;
+    gap: 6px;
+}
+
+.sheet-content .repcontrol button.btn {
+    background: #000;
+    color: #fff;
+    border: 1.5px solid #000;
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 0;
+    margin-top: 5px;
+    cursor: pointer;
+}
+
+.sheet-content .repcontrol button.btn:hover {
+    background: #1589bb;
+    color: #fff;
+}
+.smt-table.stats-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    border: 2px solid #000;
+}
+
+.smt-table.stats-matrix th {
+    background: #000;
+    color: #fff;
+    font-size: 9.5px;
+    padding: 4px;
+    text-align: center;
+    letter-spacing: 0.5px;
+    border: 1px solid #000;
+}
+
+.smt-table.stats-matrix td {
+    border: 1.5px solid #000;
+    padding: 2px;
+    text-align: center;
+    background: #fafafa;
+}
+
+.smt-table.stats-matrix td.row-header {
+    background: #111;
+    color: #fff;
+    font-size: 8.5px;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 6px;
+    letter-spacing: 0.5px;
+}
+
+.smt-table.stats-matrix input[type="number"],
+.smt-table.stats-matrix input[type="text"] {
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-family: inherit;
+    font-size: 11px;
+    width: 100%;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.smt-table {
+    width: 100%;
+    table-layout: fixed; 
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.smt-table th,
+.smt-table td {
+    white-space: normal; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 4px;
+}
+
+.smt-table input[type="text"],
+.smt-table input[type="number"] {
+    white-space: normal;
+    word-break: break-all;
+}
+
+.smt-table.stats-matrix {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+}
+
+.smt-table.stats-matrix {
+    table-layout: fixed !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+}
+
+.smt-table.stats-matrix th,
+.smt-table.stats-matrix td {
+    box-sizing: border-box !important;
+    padding: 4px 6px !important; 
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+}
+
+.smt-table.stats-matrix {
+    table-layout: fixed !important;
+    width: 98% !important; /* Adjust if you want it slightly narrower/wider */
+    margin-left: auto !important;
+    margin-right: auto !important;
+    border-collapse: collapse !important;
+}
+
+.table-scroll-container {
+    width: 100%;
+    max-width: 100%; 
+    overflow-x: auto;  
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 10px;
+}
+
+.table-scroll-container .smt-table {
+    width: 100%;
+    min-width: 800px; 
+    table-layout: fixed; 
+}
+
+.sheet-skills-page .repitem {
+    display: table-row;
+}
+
+.repeating-skills-table input[type="text"],
+.repeating-skills-table input[type="number"],
+.repeating-skills-table select {
+    width: 100%;
+    box-sizing: border-box;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 10px;
+    text-align: center;
+}
+
+.repeating-skills-table td:first-child input,
+.repeating-skills-table td:last-child input {
+    text-align: left;
+    padding-left: 4px;
+}
+
+.sheet-skills-page .repcontrol {
+    margin-top: 5px;
+    margin-bottom: 10px;
+    text-align: right; 
+}
+
+.sheet-skills-page .repcontrol button.btn {
+    background: #000;
+    color: #fff;
+    border: 1.5px solid #000;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+.sheet-skills-page .repcontrol button.btn:hover {
+    background: #1589bb;
+    border-color: #000;
+}
+
+.sheet-rolltemplate-smt_skill table.smt-template-table {
+    width: 100%;
+    border: 2px solid #000;
+    background: #111111;
+    color: #ffffff;
+    font-family: 'Cinzel', Helvetica, Arial, sans-serif;
+    box-shadow: 3px 3px 0px #00ffc8;
+    border-collapse: collapse;
+    margin: 2px 0;
+}
+
+.sheet-rolltemplate-smt_skill .smt-th-header {
+    background: #ffffff;
+    color: #000000;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 6px 8px;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #000;
+    text-align: left;
+}
+
+.sheet-rolltemplate-smt_skill td {
+    padding: 6px 8px;
+    font-size: 11px;
+}
+
+.sheet-rolltemplate-smt_skill .smt-td-tags {
+    background: #1a1a1a;
+    border-bottom: 1px solid #333;
+}
+
+.sheet-rolltemplate-smt_skill .smt-badge {
+    background: #00ffc8;
+    color: #000000;
+    font-weight: bold;
+    font-size: 10px;
+    padding: 2px 6px;
+    margin-right: 4px;
+}
+
+.sheet-rolltemplate-smt_skill .smt-td-stat {
+    background: #1a1a1a;
+    border-bottom: 1px solid #333;
+}
+
+.sheet-rolltemplate-smt_skill .smt-td-effect {
+    background: #222222;
+    border-left: 3px solid #00ffc8;
+    border-bottom: 1px solid #333;
+    color: #ddd;
+}
+
+.sheet-rolltemplate-smt_skill .smt-td-label {
+    background: #1a1a1a;
+    font-weight: bold;
+}
+
+.sheet-rolltemplate-smt_skill .smt-td-roll {
+    background: #1a1a1a;
+    font-weight: bold;
+    color: #4da6ff;
+    text-align: right;
+}
+
+.sheet-rolltemplate-smt_skill.sheet-rolltemplate-darkmode {
+    background: #000000 !important;
+}
+
+.sheet-rolltemplate-smt_skill.sheet-rolltemplate-darkmode th {
+    background: #ffffff !important;
+    color: #000000 !important;
+}
+
+.sheet-rolltemplate-smt_skill th {
+    background: #ffffff !important;
+    color: #000000 !important;
+}
+
+.repeating-skills-table button[type="roll"] {
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    padding: 0;
+    color: #000;
+}
+
+.repeating-skills-table button[type="roll"]:hover {
+    color: #1589bb;
+    text-decoration: underline;
+}
+
+.rep-row {
+    display: grid;
+    grid-template-columns: 35px 1.5fr 0.8fr 1.2fr 1fr 1fr 0.8fr 0.8fr 3fr;
+    gap: 4px;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.rep-header {
+    display: grid;
+    grid-template-columns: 35px 1.5fr 0.8fr 1.2fr 1fr 1fr 0.8fr 0.8fr 3fr;
+    gap: 4px;
+    background: #000;
+    color: #fff;
+    font-weight: bold;
+    font-size: 10px;
+    padding: 4px;
+    text-align: center;
+}
+
+.repcontainer[data-groupname="repeating_activeskills"] .repitem .itemcontrol {
+    z-index: 10;
+}
+
+.repcontainer[data-groupname="repeating_factions"] .repitem,
+.repcontainer[data-groupname="repeating_demons"] .repitem,
+.repcontainer[data-groupname="repeating_magatama"] .repitem,
+.repcontainer[data-groupname="repeating_gear"] .repitem,
+.repcontainer[data-groupname="repeating_ingestedmagatama"] .repitem {
+    position: relative !important;
+    padding-right: 45px !important; 
+    margin-bottom: 6px !important;
+    overflow: visible !important;   
+}
+
+.repcontainer[data-groupname="repeating_factions"] .itemcontrol,
+.repcontainer[data-groupname="repeating_demons"] .itemcontrol,
+.repcontainer[data-groupname="repeating_magatama"] .itemcontrol,
+.repcontainer[data-groupname="repeating_gear"] .itemcontrol,
+.repcontainer[data-groupname="repeating_ingestedmagatama"] .itemcontrol {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    right: 2px !important;
+    z-index: 999 !important;
+}
