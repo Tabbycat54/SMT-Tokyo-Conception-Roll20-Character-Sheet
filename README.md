@@ -21,6 +21,7 @@ Additionally, if you would like to have some excel sheets, I have created a coup
 
 NPC:
 https://docs.google.com/spreadsheets/d/1J0PXU_ueTpMbkCc9bJ6DmiV8YSBqechSY53bAHGZXlE/edit?usp=sharing
+
 Player:
 https://docs.google.com/spreadsheets/d/1lTmmAw8hyyoaabP1t6uwr3AoVHEXZZH2zuW0jwbQvsI/edit?usp=sharing
 
