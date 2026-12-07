@@ -8,7 +8,7 @@ To make it work in Roll20, you must have Pro. Then you'll go into your game and 
 
 You will notice that every page has a <!===== Page x ======> as well in the HTML. These are simply notes so that I could find everything easily. I added them in myself.
 
-Disclaimer: I used Gemini AI to ensure that things worked and were correct for the nightmare that is the Roll20 Character Sheet engine as it can be excessively finicky. Because I used this character sheet in order to learn how to make a character sheet, I used Gemini, an Udemy Course for Full Stack, Reddit, Roll20 forums, and friends/family members in order for it to work properly and to learn, not for it to make it for me. That being said, no generative AI was used to create this sheet. This sheet is a product of my own creation.
+Disclaimer: I used Gemini AI to ensure that things worked and were correct for the nightmare that is the Roll20 Character Sheet engine as it can be excessively finicky. Because I used this character sheet in order to learn how to make a character sheet, I used Gemini, an Udemy Course for Full Stack, Reddit, Roll20 forums, and friends/family members in order for it to work properly and to learn, not for it to make it for me. That being said, no generative AI was used to create this sheet. This sheet is a product of my own creation based around the SMT TC character sheets in the PHB.
  
 Few notes to make this easier:
 1. HP/MP Multiplier is adjustable. It is fixed initially without touching it to the Demon/Fiend 6/3 Multiplier respectively, but simply type 4/2 for Human and it will change. This is to account for multiplier changes.
